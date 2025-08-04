@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
+        <property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
+        <property name="jdbcUrl" value="jdbc:mysql://localhost:3306/bankdb" />
+        <property name="username" value="root" />
+        <property name="password" value="root" />
+    </bean>
+
+    <bean id="accountDAO" class="firstspring.AccountDAO">
+        <property name="dataSource" ref="dataSource" />
+    </bean>
+
+    <bean id="bankBean" class="firstspring.Bank">
+        <constructor-arg value="101" />
+        <constructor-arg value="State Bank of Copilot" />
+    </bean>
+
+    <bean id="accountBean" class="firstspring.Account">
+        <constructor-arg value="9001" />
+        <constructor-arg value="Batta" />
+        <constructor-arg value="25000.75" />
+        <constructor-arg ref="bankBean" />
+        <property name="accountDAO" ref="accountDAO" />
+    </bean>
+
+</beans>

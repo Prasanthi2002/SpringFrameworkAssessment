@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+          http://www.springframework.org/schema/beans
+          http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Product Bean -->
+    <bean id="product" class="model.Product">
+        <constructor-arg value="101"/>
+        <constructor-arg value="Headphones"/>
+        <constructor-arg value="1299.50"/>
+    </bean>
+
+    <!-- Purchase Bean with constructor-based autowiring -->
+    <bean id="purchase" class="model.Purchase" autowire="constructor">
+        <constructor-arg value="5001"/>
+        <constructor-arg value="2025-08-02"/>
+    </bean>
+</beans>

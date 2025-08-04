@@ -1,0 +1,4 @@
+<bean id="purchase" class="model.Purchase" autowire="constructor">
+    <constructor-arg value="5001"/>
+    <constructor-arg value="2025-08-02"/>
+</bean>
